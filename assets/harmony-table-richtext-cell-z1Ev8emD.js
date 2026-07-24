@@ -1,1 +1,0 @@
-import{j as r}from"./vendor-query-CgcBadwR.js";import{p as n}from"./purify.es-DdwdxIb1.js";function i({html:e}){return e?r.jsx("div",{className:"ql-cell-view pointer-events-none",dangerouslySetInnerHTML:{__html:n.sanitize(e)}}):r.jsx("span",{className:"text-muted-foreground",children:"—"})}export{i as H};
