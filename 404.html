@@ -2,49 +2,23 @@
 <html lang="en">
 
 <head>
+  <meta http-equiv="Content-Security-Policy" content="default-src &#39;self&#39;; script-src &#39;self&#39;; style-src &#39;self&#39; &#39;unsafe-inline&#39;; img-src &#39;self&#39; data: blob: https://api.harmony.upvision.in; font-src &#39;self&#39; data:; connect-src &#39;self&#39; https://api.harmony.upvision.in https://o4511581038903296.ingest.de.sentry.io; object-src &#39;none&#39;; base-uri &#39;self&#39;; form-action &#39;self&#39;">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+
   <meta charset="UTF-8" />
   <link rel="icon" type="image/svg+xml" href="/favicon.ico" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>UpVision - Harmony</title>
-  <!-- Applies stored theme before React mounts to prevent flash of wrong theme.
-       Font stacks and radius values must be kept in sync with AppearanceContext.tsx. -->
-  <script>
-    (function () {
-      try {
-        var mode = localStorage.getItem('harmony-theme');
-        var prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-        document.documentElement.classList.toggle(
-          'dark',
-          mode === 'dark' || ((!mode || mode === 'system') && prefersDark)
-        );
-        var s = JSON.parse(localStorage.getItem('harmony_appearance') || '{}');
-        var root = document.documentElement;
-        if (s.colorScheme) root.dataset.colorScheme = s.colorScheme;
-        if (s.density) root.dataset.density = s.density;
-        var fonts = {
-          'inter': "'Inter Variable', 'Inter', sans-serif",
-          'geist': "'Geist Variable', 'Geist', sans-serif",
-          'jakarta': "'Plus Jakarta Sans Variable', 'Plus Jakarta Sans', sans-serif",
-          'dm-sans': "'DM Sans Variable', 'DM Sans', sans-serif",
-          'ibm-plex-sans': "'IBM Plex Sans Variable', 'IBM Plex Sans', sans-serif",
-          'manrope': "'Manrope Variable', 'Manrope', sans-serif",
-          'source-serif-4': "'Source Serif 4 Variable', 'Source Serif 4', serif",
-          'jetbrains-mono': "'JetBrains Mono Variable', 'JetBrains Mono', monospace",
-          'oswald': "'Oswald Variable', 'Oswald', sans-serif"
-        };
-        var radius = { 'sharp': '0rem', 'default': '0.5rem', 'rounded': '0.75rem', 'pill': '1.5rem' };
-        if (s.fontSans && fonts[s.fontSans]) root.style.setProperty('--app-font-sans', fonts[s.fontSans]);
-        if (s.fontHeading && fonts[s.fontHeading]) root.style.setProperty('--app-font-heading', fonts[s.fontHeading]);
-        if (s.radius && radius[s.radius]) root.style.setProperty('--radius', radius[s.radius]);
-      } catch (e) { }
-    })();
-  </script>
-  <script type="module" crossorigin src="/assets/index-DibFqiaU.js"></script>
-  <link rel="modulepreload" crossorigin href="/assets/vendor-react-BQnkVvm-.js">
-  <link rel="modulepreload" crossorigin href="/assets/vendor-query-DPUMqLM0.js">
-  <link rel="modulepreload" crossorigin href="/assets/vendor-ui-gZ1Ur7oN.js">
-  <link rel="modulepreload" crossorigin href="/assets/vendor-utils-CDiYHRr8.js">
-  <link rel="stylesheet" crossorigin href="/assets/index-CwLoCXTX.css">
+  <!-- Applies stored theme before React mounts to prevent flash of wrong theme. Kept as a
+       same-origin, render-blocking file (not inline) so the Content-Security-Policy needs no
+       'unsafe-inline'. Font stacks and radius values must be kept in sync with AppearanceContext.tsx. -->
+  <script src="/theme-init.js"></script>
+  <script type="module" crossorigin src="/assets/index-DAkO_5t0.js"></script>
+  <link rel="modulepreload" crossorigin href="/assets/vendor-react-leTgguca.js">
+  <link rel="modulepreload" crossorigin href="/assets/vendor-query-DyyXhRN0.js">
+  <link rel="modulepreload" crossorigin href="/assets/vendor-ui-VU4Nh7EP.js">
+  <link rel="modulepreload" crossorigin href="/assets/vendor-utils-CQ2Pv2WG.js">
+  <link rel="stylesheet" crossorigin href="/assets/index-Bl6Nb4Y5.css">
 </head>
 
 <body>
