@@ -24,6 +24,8 @@
     var root = document.documentElement;
     if (s.colorScheme) root.dataset.colorScheme = s.colorScheme;
     if (s.density) root.dataset.density = s.density;
+    // Text size sets the root font size (index.css), so apply it before the first paint too.
+    if (['small', 'default', 'large', 'larger'].indexOf(s.textSize) >= 0) root.dataset.textSize = s.textSize;
     var fonts = {
       'inter': "'Inter Variable', 'Inter', sans-serif",
       'geist': "'Geist Variable', 'Geist', sans-serif",
