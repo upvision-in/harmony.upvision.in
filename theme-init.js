@@ -11,7 +11,6 @@
 })();
 
 // 2. Applies the stored theme before React mounts to prevent a flash of the wrong theme.
-// Font stacks and radius values must be kept in sync with AppearanceContext.tsx.
 (function () {
   try {
     var mode = localStorage.getItem('harmony-theme');
@@ -26,20 +25,10 @@
     if (s.density) root.dataset.density = s.density;
     // Text size sets the root font size (index.css), so apply it before the first paint too.
     if (['small', 'default', 'large', 'larger'].indexOf(s.textSize) >= 0) root.dataset.textSize = s.textSize;
-    var fonts = {
-      'inter': "'Inter Variable', 'Inter', sans-serif",
-      'geist': "'Geist Variable', 'Geist', sans-serif",
-      'jakarta': "'Plus Jakarta Sans Variable', 'Plus Jakarta Sans', sans-serif",
-      'dm-sans': "'DM Sans Variable', 'DM Sans', sans-serif",
-      'ibm-plex-sans': "'IBM Plex Sans Variable', 'IBM Plex Sans', sans-serif",
-      'manrope': "'Manrope Variable', 'Manrope', sans-serif",
-      'source-serif-4': "'Source Serif 4 Variable', 'Source Serif 4', serif",
-      'jetbrains-mono': "'JetBrains Mono Variable', 'JetBrains Mono', monospace",
-      'oswald': "'Oswald Variable', 'Oswald', sans-serif"
-    };
-    var radius = { 'sharp': '0rem', 'default': '0.5rem', 'rounded': '0.75rem', 'pill': '1.5rem' };
-    if (s.fontSans && fonts[s.fontSans]) root.style.setProperty('--app-font-sans', fonts[s.fontSans]);
-    if (s.fontHeading && fonts[s.fontHeading]) root.style.setProperty('--app-font-heading', fonts[s.fontHeading]);
-    if (s.radius && radius[s.radius]) root.style.setProperty('--radius', radius[s.radius]);
+    // Fonts and corners: index.css maps these attributes to the values (the only copy of them).
+    var str = function (v) { return typeof v === 'string' && /^[a-z0-9-]+$/.test(v); };
+    if (str(s.fontSans)) root.dataset.fontSans = s.fontSans;
+    if (str(s.fontHeading)) root.dataset.fontHeading = s.fontHeading;
+    if (str(s.radius)) root.dataset.radius = s.radius;
   } catch (e) { }
 })();
